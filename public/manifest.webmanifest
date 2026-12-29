@@ -1,0 +1,26 @@
+{
+  "name": "Papote — Le magazine beauté des copines",
+  "short_name": "Papote",
+  "description": "Ton magazine beauté participatif et social : make-up, robes tendance, looks, recettes, bons plans et papotages entre filles.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FDF2F6",
+  "theme_color": "#C2185B",
+  "lang": "fr",
+  "categories": ["lifestyle", "social", "beauty"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --papote-raspberry: #c2185b;
+  --papote-raspberry-deep: #9c144a;
+  --papote-plum: #4a1942;
+  --papote-plum-soft: #6a285f;
+  --papote-blush: #fdf2f6;
+  --papote-blush-strong: #f9dfe9;
+  --papote-cream: #fffafb;
+  --papote-ink: #2c1028;
+  --papote-muted: #6e4f68;
+}
+
+html,
+body {
+  background-color: var(--papote-blush);
+  color: var(--papote-ink);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-bodoni-moda), Georgia, "Times New Roman", serif;
+}
+
+.font-ui {
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Soft magazine paper grain card */
+.mag-card {
+  background: var(--papote-cream);
+  border: 1px solid rgba(194, 24, 91, 0.14);
+  box-shadow: 0 8px 28px -18px rgba(74, 25, 66, 0.35);
+}
+
+/* Subtle horizontal scrollbar hiding for rubrique pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area padding for installed mobile PWA */
+.pb-safe {
+  padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+}
