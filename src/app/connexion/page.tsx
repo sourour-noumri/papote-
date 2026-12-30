@@ -55,10 +55,15 @@ export default function ConnexionPage() {
   return (
     <AppShell>
       <div className="space-y-5">
-        <div className="text-center">
-          <h1 className="font-editorial text-4xl font-bold italic text-[#C2185B]">Papote</h1>
-          <p className="mt-1 text-xs text-[#6E4F68]">
-            Crée ton compte avec une adresse e-mail valide pour entrer dans Papote et papoter entre copines.
+        <div className="text-center pt-2">
+          <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#665061]">
+            Le magazine beauté des copines
+          </p>
+          <h1 className="font-editorial mt-1 text-5xl font-bold italic tracking-tight text-[#B81457]">
+            Papote
+          </h1>
+          <p className="mx-auto mt-2 max-w-xs text-[14px] leading-relaxed text-[#665061]">
+            Crée ton compte avec une adresse e-mail valide pour lire, publier et papoter en direct.
           </p>
         </div>
 

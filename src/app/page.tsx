@@ -3,7 +3,7 @@
 import React, { Suspense, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Crown, Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight, Crown, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { PostCard } from "@/components/PostCard";
 import { usePapote } from "@/components/PapoteProvider";
@@ -30,76 +30,106 @@ function HomeContent() {
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* COUVERTURE MAGAZINE */}
-        <section className="relative overflow-hidden rounded-[2rem] border border-[#C2185B]/20 bg-[#4A1942] shadow-[0_18px_45px_-20px_rgba(74,25,66,0.55)]">
-          <div className="relative aspect-[3/4] w-full">
+        {/* COUVERTURE MAGAZINE — Épurée, haute lisibilité façon presse féminine */}
+        <section className="mag-card overflow-hidden rounded-[26px] bg-white">
+          {/* Bandeau éditorial du numéro */}
+          <div className="flex items-center justify-between border-b border-[#EDE0E6] px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#665061]">
+            <span className="text-[#B81457]">{MAGAZINE_ISSUE.number}</span>
+            <span>{MAGAZINE_ISSUE.monthLabel}</span>
+          </div>
+
+          {/* Photo pleine largeur sans encombrement sur le visage */}
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F6E6ED]">
             <img
               src="/images/cover.jpg"
               alt="Couverture du magazine Papote"
               className="h-full w-full object-cover object-top"
             />
-            {/* Dégradés éditoriaux pour lisibilité parfaite */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#4A1942]/75 via-transparent to-[#4A1942]/92" />
-
-            {/* Bandeau numéro du mois */}
-            <div className="absolute top-3.5 right-4 left-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FCE4EC]">
-              <span>{MAGAZINE_ISSUE.number}</span>
-              <span>{MAGAZINE_ISSUE.monthLabel}</span>
-            </div>
-
-            {/* Grand titre masthead Bodoni Moda */}
-            <div className="absolute top-8 right-0 left-0 text-center">
-              <h1 className="font-editorial text-[4.4rem] leading-none font-bold italic tracking-tight text-[#FDF2F6] drop-shadow-[0_4px_18px_rgba(74,25,66,0.65)] sm:text-[5rem]">
+            <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-[#1D0C19]/55 via-[#1D0C19]/20 to-transparent pt-5 pb-14 text-center">
+              <h1 className="font-editorial text-[4.1rem] leading-[0.9] font-bold italic tracking-tight text-white drop-shadow-[0_4px_16px_rgba(29,12,25,0.4)] sm:text-[4.6rem]">
                 Papote
               </h1>
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#F8BBD0]">
-                Le magazine beauté des copines
+              <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/90">
+                Beauté · Mode · Vie de copines
               </p>
             </div>
+          </div>
 
-            {/* Gros titres en bas de couverture */}
-            <div className="absolute right-4 bottom-5 left-4 text-left text-[#FDF2F6]">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#C2185B] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-white shadow-md">
-                <Sparkles className="h-3 w-3" />
-                {MAGAZINE_ISSUE.seasonLine}
-              </span>
-              <h2 className="font-editorial mt-2.5 text-[1.85rem] leading-[1.08] font-bold text-white drop-shadow-sm">
-                {MAGAZINE_ISSUE.coverTitle}
-              </h2>
-              <p className="mt-2 max-w-[92%] text-xs leading-relaxed text-[#FCE4EC]/95">
-                {MAGAZINE_ISSUE.coverSubtitle}
-              </p>
-              <div className="mt-3.5 flex items-center gap-2">
-                <Link
-                  href="/publier"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF2F6] px-4 py-2 text-xs font-bold text-[#4A1942] shadow-md transition hover:bg-white"
-                >
-                  Publier mon article
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <a
-                  href="#sommaire"
-                  className="inline-flex items-center rounded-full border border-white/40 bg-white/15 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-xs transition hover:bg-white/25"
-                >
-                  Sommaire
-                </a>
-              </div>
+          {/* Cartouche éditorial blanc très lisible sous la photo */}
+          <div className="px-5 pt-5 pb-5">
+            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#B81457]">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{MAGAZINE_ISSUE.seasonLine}</span>
+            </div>
+            <h2 className="font-editorial mt-2 text-[1.9rem] leading-[1.12] font-bold tracking-tight text-[#1D0C19]">
+              {MAGAZINE_ISSUE.coverTitle}
+            </h2>
+            <p className="mt-2.5 text-[15px] leading-[1.55] text-[#553F50]">
+              {MAGAZINE_ISSUE.coverSubtitle}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/publier"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#B81457] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#910E44]"
+              >
+                Publier un post
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href="#rubriques"
+                className="inline-flex items-center rounded-full border border-[#EDE0E6] bg-[#FCF7F9] px-4 py-2.5 text-[13px] font-semibold text-[#1D0C19] transition hover:border-[#B81457]/35"
+              >
+                Voir le sommaire
+              </a>
             </div>
           </div>
         </section>
 
-        {/* SOMMAIRE DES 9 RUBRIQUES */}
-        <section id="sommaire" className="mag-card rounded-3xl p-4">
-          <div className="mb-3 flex items-baseline justify-between">
-            <h2 className="font-editorial text-2xl font-bold text-[#4A1942]">
-              Sommaire
+        {/* RAIL STORIES / RUBRIQUES façon réseau social moderne */}
+        <section id="rubriques" className="space-y-3">
+          <div className="flex items-baseline justify-between px-1">
+            <h2 className="font-editorial text-[22px] font-bold text-[#1D0C19]">
+              Rubriques
             </h2>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2185B]">
-              9 rubriques
-            </span>
+            {activeSlug !== "toutes" ? (
+              <button
+                type="button"
+                onClick={() => setRubrique("toutes")}
+                className="text-xs font-semibold text-[#B81457] hover:underline"
+              >
+                Afficher tout
+              </button>
+            ) : (
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#665061]">
+                9 thèmes
+              </span>
+            )}
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="no-scrollbar flex gap-2.5 overflow-x-auto px-0.5 pb-1">
+            <button
+              type="button"
+              onClick={() => setRubrique("toutes")}
+              className="group flex shrink-0 flex-col items-center gap-1.5"
+            >
+              <span
+                className={`flex h-14 w-14 items-center justify-center rounded-2xl border text-lg font-bold transition ${
+                  activeSlug === "toutes"
+                    ? "border-[#1D0C19] bg-[#1D0C19] text-white shadow-sm"
+                    : "border-[#EDE0E6] bg-white text-[#1D0C19] group-hover:border-[#B81457]/40"
+                }`}
+              >
+                ✦
+              </span>
+              <span
+                className={`text-[11px] ${
+                  activeSlug === "toutes" ? "font-bold text-[#1D0C19]" : "font-medium text-[#665061]"
+                }`}
+              >
+                Tout
+              </span>
+            </button>
+
             {CATEGORIES.map((cat) => {
               const selected = activeSlug === cat.slug;
               return (
@@ -107,14 +137,22 @@ function HomeContent() {
                   key={cat.slug}
                   type="button"
                   onClick={() => setRubrique(cat.slug)}
-                  className={`flex flex-col items-start rounded-2xl border p-2.5 text-left transition ${
-                    selected
-                      ? "border-[#C2185B] bg-[#C2185B] text-white shadow-md"
-                      : "border-[#C2185B]/15 bg-[#FDF2F6]/70 text-[#2C1028] hover:border-[#C2185B]/40"
-                  }`}
+                  className="group flex shrink-0 flex-col items-center gap-1.5"
                 >
-                  <span className="text-lg leading-none">{cat.emoji}</span>
-                  <span className="mt-1.5 text-[11px] font-bold leading-tight">
+                  <span
+                    className={`flex h-14 w-14 items-center justify-center rounded-2xl border text-[22px] transition ${
+                      selected
+                        ? "border-[#B81457] bg-[#B81457] text-white shadow-sm ring-2 ring-[#B81457]/25"
+                        : "border-[#EDE0E6] bg-white group-hover:border-[#B81457]/40"
+                    }`}
+                  >
+                    {cat.emoji}
+                  </span>
+                  <span
+                    className={`max-w-[70px] truncate text-[11px] ${
+                      selected ? "font-bold text-[#B81457]" : "font-medium text-[#665061]"
+                    }`}
+                  >
                     {cat.label}
                   </span>
                 </button>
@@ -123,24 +161,24 @@ function HomeContent() {
           </div>
         </section>
 
-        {/* DÉFI DE LA SEMAINE */}
+        {/* DÉFI DE LA SEMAINE — Sobre & élégant */}
         {state.challenge.isActive && (
-          <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#C2185B] via-[#9C144A] to-[#4A1942] p-4 text-white shadow-lg">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F8BBD0]">
+          <section className="rounded-[24px] bg-[#34112E] p-5 text-white">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F2B6CE]">
                   Défi de la semaine · {state.challenge.hashtag}
-                </span>
-                <h3 className="font-editorial mt-1 text-xl font-bold leading-snug">
+                </p>
+                <h3 className="font-editorial mt-1.5 text-[22px] leading-snug font-bold">
                   {state.challenge.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#FCE4EC]">
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-white/80">
                   {state.challenge.description}
                 </p>
               </div>
               <Link
                 href="/publier?defi=1"
-                className="shrink-0 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-[#4A1942] shadow-sm transition hover:bg-[#FDF2F6]"
+                className="shrink-0 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#34112E] transition hover:bg-[#FCF7F9]"
               >
                 Participer
               </Link>
@@ -148,17 +186,13 @@ function HomeContent() {
           </section>
         )}
 
-        {/* LOOK DE LA SEMAINE (mis en couverture avec accord de l'autrice) */}
+        {/* LOOK DE LA SEMAINE */}
         {featuredWeeklyLook && weeklyAuthor && (
-          <section className="mag-card overflow-hidden rounded-3xl">
-            <div className="flex items-center justify-between bg-[#4A1942] px-4 py-2 text-[#FDF2F6]">
-              <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em]">
-                <Crown className="h-3.5 w-3.5 text-[#F8BBD0]" />
-                Look de la semaine
-              </span>
-              <span className="text-[10px] text-[#FCE4EC]/90">Avec accord de l&apos;autrice</span>
-            </div>
-            <Link href={`/post/${featuredWeeklyLook.id}`} className="flex gap-3 p-3.5">
+          <section className="mag-card overflow-hidden rounded-[24px]">
+            <Link
+              href={`/post/${featuredWeeklyLook.id}`}
+              className="flex items-center gap-4 p-4 transition hover:bg-[#FCF7F9]"
+            >
               {featuredWeeklyLook.mediaUrls[0] && (
                 <img
                   src={featuredWeeklyLook.mediaUrls[0]}
@@ -166,85 +200,53 @@ function HomeContent() {
                   className="h-24 w-20 shrink-0 rounded-2xl object-cover"
                 />
               )}
-              <div className="min-w-0">
-                <h3 className="font-editorial text-lg font-bold leading-tight text-[#2C1028]">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#B81457]">
+                  <Crown className="h-3.5 w-3.5" />
+                  <span>Look de la semaine</span>
+                </div>
+                <h3 className="font-editorial mt-1 text-[19px] leading-tight font-bold text-[#1D0C19]">
                   {featuredWeeklyLook.title}
                 </h3>
-                <p className="mt-1 line-clamp-2 text-xs text-[#6E4F68]">
-                  {featuredWeeklyLook.content}
+                <p className="mt-1 text-[12px] font-medium text-[#665061]">
+                  Par <strong className="text-[#1D0C19]">{weeklyAuthor.displayName}</strong> · Avec son accord
                 </p>
-                <div className="mt-2 text-[11px] font-semibold text-[#C2185B]">
-                  Par {weeklyAuthor.displayName} (@{weeklyAuthor.username}) →
-                </div>
               </div>
             </Link>
           </section>
         )}
 
-        {/* FILTRES RAPIDES DU FIL */}
-        <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="font-editorial text-2xl font-bold text-[#4A1942]">
+        {/* FIL SOCIAL DES COPINES */}
+        <section className="space-y-4">
+          <div className="editorial-rule" />
+          <div className="flex items-baseline justify-between px-1">
+            <h2 className="font-editorial text-[24px] font-bold text-[#1D0C19]">
               {activeSlug === "toutes"
-                ? "Le fil des copines"
+                ? "Fil des copines"
                 : CATEGORIES.find((c) => c.slug === activeSlug)?.label ?? "Articles"}
             </h2>
-            {activeSlug !== "toutes" && (
-              <button
-                type="button"
-                onClick={() => setRubrique("toutes")}
-                className="text-xs font-semibold text-[#C2185B] hover:underline"
-              >
-                Tout voir
-              </button>
-            )}
-          </div>
-
-          <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
-            <button
-              type="button"
-              onClick={() => setRubrique("toutes")}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                activeSlug === "toutes"
-                  ? "bg-[#4A1942] text-white"
-                  : "bg-white text-[#4A1942] ring-1 ring-[#C2185B]/15"
-              }`}
-            >
-              Toutes
-            </button>
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => setRubrique(cat.slug)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                  activeSlug === cat.slug
-                    ? "bg-[#C2185B] text-white"
-                    : "bg-white text-[#4A1942] ring-1 ring-[#C2185B]/15"
-                }`}
-              >
-                {cat.emoji} {cat.label}
-              </button>
-            ))}
+            <span className="text-xs font-medium text-[#665061]">
+              {filteredPosts.length} post{filteredPosts.length > 1 ? "s" : ""}
+            </span>
           </div>
 
           {filteredPosts.length === 0 ? (
-            <div className="mag-card rounded-3xl p-8 text-center">
-              <p className="font-editorial text-xl font-bold text-[#4A1942]">
-                Pas encore de post ici...
+            <div className="mag-card rounded-[24px] p-10 text-center">
+              <p className="font-editorial text-2xl font-bold text-[#1D0C19]">
+                Encore calme par ici
               </p>
-              <p className="mt-1 text-xs text-[#6E4F68]">
-                Sois la première à lancer le papotage dans cette rubrique !
+              <p className="mt-2 text-sm text-[#665061]">
+                Lance la conversation dans cette rubrique avec ton premier post !
               </p>
               <Link
                 href={`/publier?rubrique=${activeSlug}`}
-                className="mt-4 inline-flex rounded-full bg-[#C2185B] px-5 py-2 text-xs font-semibold text-white"
+                className="mt-5 inline-flex rounded-full bg-[#B81457] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#910E44]"
               >
                 Publier maintenant
               </Link>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-5">
               {filteredPosts.map((post) => (
                 <PostCard key={post.id} post={post} />
               ))}
@@ -260,7 +262,7 @@ export default function HomePage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#FDF2F6] text-sm text-[#4A1942]">
+        <div className="flex min-h-screen items-center justify-center bg-[#FCF7F9] text-sm text-[#34112E]">
           Chargement de Papote...
         </div>
       }
